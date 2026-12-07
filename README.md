@@ -90,7 +90,9 @@ store graphics (`assets/<appname>/`). Structured-data publisher = the privacy co
 ## DNS (reference)
 - `nawqira.com`: DNS managed in Cloudflare, records **DNS only** (grey cloud): apex A/AAAA to
   GitHub Pages, `www` CNAME `nawqira.github.io` (changed by the owner 2026-11-16 after the GitHub account rename; verified: resolves via 1.1.1.1 and 8.8.8.8, www 301 to apex, HTTPS OK, Pages domain verified), plus the GitHub Pages
-  domain-verification TXT. HTTPS by GitHub Pages (Let's Encrypt), "Enforce HTTPS" on.
+  domain-verification TXT records (`_github-pages-challenge-juanpbarroso82` for the personal
+  account and `_github-pages-challenge-nawqira` for the `nawqira` organization; keep both), and the
+  Google Search Console TXT on the apex (TTL 1 h, fine as is). HTTPS by GitHub Pages (Let's Encrypt), "Enforce HTTPS" on.
 - `nawqira.es`: registered at IONOS, DNS moved to Cloudflare (IONOS MX records kept);
   proxied placeholder A records (192.0.2.1) for `@` and `www` + redirect rule (301) to
   `https://nawqira.com` keeping path and query; HTTPS by Cloudflare.
@@ -122,3 +124,4 @@ store graphics (`assets/<appname>/`). Structured-data publisher = the privacy co
 - 2026-11-17 (later): home ES/EN Orienta AR card shows the Google Play badge where "Próximamente" was (owner preference), instead of the text link; below the links on screens ≤480 px; trademark line under the cards. Stylesheet `?v=20261117b`.
 - 2026-12-01: A tu Paso public on Google Play (0.9.14, owner report). Home ES/EN: "Próximamente"/"Coming soon" replaced by the Google Play badge on the A tu Paso card (owner UTM link, utm_content=app_page), as for Orienta AR. App pages ES/EN: badge + trademark line, "Próximamente" removed from the platform line, "Gratis"/"Free" fact (Play price 0), JSON-LD installUrl + free offer. Promo video not added (same rule as Orienta AR).
 - 2026-12-01 (later): **Published** A tu Paso terms of use at `/atupaso/terms/` (ES + EN, `#es` / `#en`, effective 1 December 2026; text approved by the owner 2026-12-01, copied word for word from `aTuPaso/docs/TERMS.md`; same layout as the Orienta AR terms). Linked from the ES/EN app pages, the A tu Paso privacy footer and the website privacy note (Orienta AR and A tu Paso sentence; its "Updated" date left as is, per the session prompt); in `sitemap.xml`. Commit 622a2c0. Not reviewed by a lawyer. Owner may add the link to the Google Play listing.
+- 2026-12-07: GitHub Pages domain verification of `nawqira.com` for the `nawqira` organization (GitHub email after the move to the organization; 7-day deadline). Owner added the TXT `_github-pages-challenge-nawqira.nawqira.com` in Cloudflare (DNS only, TTL Auto; same code as the personal-account record, as shown by GitHub). Checked: visible on the Cloudflare authoritative servers, 1.1.1.1 and 8.8.8.8. The first Verify failed (cached "not found" answer, up to 30 min); later **verified** in GitHub (owner report). No change to the site; other DNS records unchanged.
